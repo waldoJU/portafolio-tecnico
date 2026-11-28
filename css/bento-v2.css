@@ -1,0 +1,238 @@
+/* BENTO V2 - SISTEMA VISUAL MONOCROMATICO */
+
+:root,
+html[data-bento-theme="dark"] {
+    color-scheme: dark;
+    --bento-bg: #000000;
+    --bento-fg: #ffffff;
+    --bento-muted: #aaaaaa;
+    --bento-border: #333333;
+    --bento-hover: #151515;
+    --bento-soft: #0c0c0c;
+}
+
+html[data-bento-theme="light"] {
+    color-scheme: light;
+    --bento-bg: #ffffff;
+    --bento-fg: #000000;
+    --bento-muted: #555555;
+    --bento-border: #d0d0d0;
+    --bento-hover: #f0f0f0;
+    --bento-soft: #f7f7f7;
+}
+
+html[data-bento-theme],
+html[data-bento-theme] body {
+    background: var(--bento-bg) !important;
+    color: var(--bento-fg) !important;
+}
+
+html[data-bento-theme] body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+}
+
+html[data-bento-theme] body *,
+html[data-bento-theme] body *::before,
+html[data-bento-theme] body *::after {
+    box-sizing: border-box;
+}
+
+html[data-bento-theme] h1,
+html[data-bento-theme] h2,
+html[data-bento-theme] h3,
+html[data-bento-theme] h4,
+html[data-bento-theme] strong {
+    color: var(--bento-fg) !important;
+}
+
+html[data-bento-theme] p,
+html[data-bento-theme] li,
+html[data-bento-theme] label {
+    color: var(--bento-fg) !important;
+}
+
+html[data-bento-theme] a {
+    color: var(--bento-fg) !important;
+}
+
+html[data-bento-theme] header,
+html[data-bento-theme] footer,
+html[data-bento-theme] nav {
+    background: var(--bento-bg) !important;
+    background-image: none !important;
+    color: var(--bento-fg) !important;
+    border-color: var(--bento-border) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+html[data-bento-theme] main {
+    width: min(100% - 32px, 1440px) !important;
+    max-width: 1440px !important;
+    margin-inline: auto !important;
+}
+
+html[data-bento-theme] section {
+    background: var(--bento-bg) !important;
+    background-image: none !important;
+    color: var(--bento-fg) !important;
+    box-shadow: none !important;
+}
+
+html[data-bento-theme] .bento-layout {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+}
+
+html[data-bento-theme] .bento-panel {
+    grid-column: span 6;
+    min-width: 0;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    border: 1px solid var(--bento-border) !important;
+    border-radius: 8px !important;
+    background: var(--bento-bg) !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+html[data-bento-theme] .bento-panel-wide {
+    grid-column: 1 / -1;
+}
+
+html[data-bento-theme] .bento-panel > .container,
+html[data-bento-theme] .bento-panel > .section-inner {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+html[data-bento-theme] .bento-card {
+    background: var(--bento-bg) !important;
+    background-image: none !important;
+    color: var(--bento-fg) !important;
+    border: 1px solid var(--bento-border) !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    min-width: 0;
+}
+
+html[data-bento-theme] .bento-card:hover {
+    border-color: var(--bento-muted) !important;
+}
+
+html[data-bento-theme] .section-heading {
+    margin-bottom: 20px !important;
+}
+
+html[data-bento-theme] .section-heading h2 {
+    font-size: clamp(1.3rem, 2vw, 1.9rem) !important;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+}
+
+html[data-bento-theme] .eyebrow,
+html[data-bento-theme] .muted {
+    color: var(--bento-muted) !important;
+}
+
+html[data-bento-theme] input,
+html[data-bento-theme] textarea,
+html[data-bento-theme] select {
+    background: var(--bento-bg) !important;
+    color: var(--bento-fg) !important;
+    border-color: var(--bento-border) !important;
+}
+
+html[data-bento-theme] button,
+html[data-bento-theme] .btn,
+html[data-bento-theme] .button {
+    background: var(--bento-bg) !important;
+    background-image: none !important;
+    color: var(--bento-fg) !important;
+    border: 1px solid var(--bento-border) !important;
+    box-shadow: none !important;
+}
+
+html[data-bento-theme] button:hover,
+html[data-bento-theme] .btn:hover {
+    background: var(--bento-hover) !important;
+}
+
+html[data-bento-theme] img {
+    max-width: 100%;
+}
+
+html[data-bento-theme] :focus-visible {
+    outline: 2px solid var(--bento-fg);
+    outline-offset: 4px;
+}
+
+#bento-theme-toggle {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font: 600 13px Arial, sans-serif;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+#bento-theme-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+}
+
+@media (max-width: 1100px) {
+    html[data-bento-theme] .bento-panel {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    html[data-bento-theme] main {
+        width: calc(100% - 20px) !important;
+    }
+
+    html[data-bento-theme] .bento-layout {
+        gap: 10px;
+    }
+
+    html[data-bento-theme] .bento-panel {
+        padding: 16px !important;
+        border-radius: 7px !important;
+    }
+
+    #bento-theme-toggle {
+        right: 12px;
+        bottom: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-bento-theme] * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
